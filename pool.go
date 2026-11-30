@@ -162,6 +162,14 @@ func (p *Pool[T, R]) AddJobWithResult(data T, opts ...JobOptions) (*ProcessingRe
 	return res, nil
 }
 
+func (p *Pool[T, R]) AddJobWithContext(ctx context.Context, data T, opts ...JobOptions) error {
+	return nil
+}
+
+func (p *Pool[T, R]) AddJobWithContextAndResult(ctx context.Context, data T, opts ...JobOptions) (*ProcessingResult[R], error) {
+	return nil, nil
+}
+
 // submit is the internal path that both AddJob and AddJobWithResult go through.
 // Keeping the result pointer optional here lets us avoid branching at the call sites.
 func (p *Pool[T, R]) submit(data T, res *ProcessingResult[R], opts ...JobOptions) error {
